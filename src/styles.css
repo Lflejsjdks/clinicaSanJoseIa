@@ -1,1 +1,241 @@
-/* You can add global styles to this file, and also import other style files */
+.social-icon-link {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.social-icon-link:hover {
+  background-color: var(--bs-white);
+  color: var(--bs-primary) !important;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 2.2rem;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+.toast-error {
+  background-color: #dc3545 !important;
+  color: white !important;
+  font-weight: bold;
+  position: fixed;
+  width: 80vw;
+  left: 10vw;
+  bottom: 0;
+  z-index: 5;
+}
+
+.toast-success {
+  background-color: #28a745 !important;
+  color: white !important;
+  font-weight: bold;
+  position: fixed;
+  right: 5vw;
+  bottom: 0;
+  z-index: 5;
+}
+
+.chat-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--bs-primary);
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 2.2rem;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.chat-float:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+.carousel-item {
+  height: auto;
+}
+
+.carousel-img-cover {
+  height: 450px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .carousel-img-cover {
+    height: 250px; 
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-img-cover {
+    height: 200px;
+  }
+}
+
+.login-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+}
+
+.login-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-form-card {
+  max-width: 450px;
+}
+
+.login-image-section img {
+  object-fit: cover; 
+  height: 100%;
+  width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .login-image-section {
+    display: none; 
+  }
+  .login-form-section {
+    width: 100%;
+  }
+  .login-form-card {
+    width: 90% !important; 
+    margin: auto;
+  }
+}
+
+.chatbot-panel {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+  margin-bottom: 20px; 
+}
+
+.chatbot-header {
+  flex-shrink: 0; 
+}
+
+.chatbot-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 400px; 
+}
+
+.chatbot-footer {
+  flex-shrink: 0; 
+}
+
+.accordion-button::after {
+  transition: transform 0.3s ease;
+}
+
+.accordion-button[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.custom-modal {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.custom-modal h5 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.modal-form label {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.modal-form .row {
+  display: flex;
+  gap: 1rem;
+}
+
+.modal-form .col {
+  flex: 1;
+}
+
+.buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn-cancelar,
+.btn-guardar {
+  padding: 0.5rem 1rem;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-cancelar {
+  background-color: #ccc;
+  color: #333;
+}
+
+.btn-guardar {
+  background-color: #007bff;
+  color: white;
+}

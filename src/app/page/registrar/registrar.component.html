@@ -1,0 +1,76 @@
+<div class="container-fluid">
+  <div class="row h-100">
+    <div class="col-md-6">
+      <img src="assets/img/registrar_image.png" alt="Fondo médico" class="img-fluid h-100 w-100 object-fit-cover">
+    </div>
+
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-light p-4">
+      <div class="login-form-card p-5 border rounded shadow-sm w-75">
+        <h2 class="text-center mb-4">Crear Cuenta de paciente</h2>
+
+        <form (ngSubmit)="registrarPaciente()" #f="ngForm">
+          <div class="mb-1">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" id="dni" class="form-control" name="dni"
+              [(ngModel)]="datoGeneral.dni" maxlength="8" pattern="[0-9]{8}" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="nombres" class="form-label">Nombres</label>
+            <input type="text" id="nombres" class="form-control" name="nombres"
+              [(ngModel)]="datoGeneral.nombres" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="apePa" class="form-label">Apellido Paterno</label>
+            <input type="text" id="apePa" class="form-control" name="apePa"
+              [(ngModel)]="datoGeneral.apePa" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="apeMa" class="form-label">Apellido Materno</label>
+            <input type="text" id="apeMa" class="form-control" name="apeMa"
+              [(ngModel)]="datoGeneral.apeMa" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="direccion" class="form-label">Dirección</label>
+            <input type="text" id="direccion" class="form-control" name="direccion"
+              [(ngModel)]="datoGeneral.direccion" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="telefono" class="form-label">Teléfono (opcional)</label>
+            <input type="text" id="telefono" class="form-control" name="telefono"
+              [(ngModel)]="datoGeneral.telefono">
+          </div>
+
+          <div class="mb-1">
+            <label for="correoEmail" class="form-label">Correo electrónico (opcional)</label>
+            <input type="email" id="correoEmail" class="form-control" name="correoEmail"
+              [(ngModel)]="datoGeneral.correoEmail">
+          </div>
+
+          <div class="mb-1">
+            <label for="edad" class="form-label">Edad</label>
+            <input type="number" id="edad" class="form-control" name="edad"
+              [(ngModel)]="datoGeneral.edad" required>
+          </div>
+
+          <div class="mb-1">
+            <label for="genero" class="form-label">Género</label>
+            <select id="genero" class="form-select" name="genero" [(ngModel)]="datoGeneral.genero" required>
+              <option value="" disabled selected>Seleccione su género</option>
+              <option value="M">Masculino</option>
+              <option value="F">Femenino</option>
+            </select>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg mt-3">Registrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Historial Médico</h2>
+
+  @if (userName == 'ADMIN') {
+    <div class="mb-4">
+      <label for="dni" class="form-label">Buscar por DNI del paciente:</label>
+      <div class="input-group">
+        <input type="text" class="form-control" [(ngModel)]="dni" placeholder="Ingrese DNI de 8 dígitos"
+               maxlength="8" pattern="[0-9]{8}" />
+        <button class="btn btn-primary" (click)="buscarFechaConsultaByDni()">Buscar</button>
+      </div>
+    </div>
+  }
+
+  @if (fechaConsulta.length > 0) {
+    <div class="accordion" id="accordionConsultas">
+      @for (consulta of fechaConsulta; track $index) {
+        <div class="accordion-item mb-2">
+          <h2 class="accordion-header d-flex justify-content-between align-items-center">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    [attr.data-bs-target]="'#collapse' + $index" aria-expanded="false">
+              Consulta del {{ consulta.fechaInicio }}
+              @if (consulta.fechaFinal) {
+                <span> - {{ consulta.fechaFinal }}</span>
+              }
+            </button>
+            @if (userName == 'ADMIN') {
+              <button class="btn btn-outline-secondary btn-sm me-3" title="Editar"
+                      (click)="editarConsulta(consulta)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+            }
+          </h2>
+
+          <div [id]="'collapse' + $index" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              <p><strong>Síntomas:</strong> {{ consulta.sintomas }}</p>
+              <p><strong>Resultados:</strong> {{ consulta.resultados || 'No especificado' }}</p>
+              <p><strong>Tratamiento:</strong> {{ consulta.tratamiento.texto }}</p>
+              <p><strong>Precio:</strong> S/ {{ consulta.tratamiento.precio }}</p>
+
+              @if (consulta.recomendacionesIa.length && userName == 'ADMIN') {
+                <div>
+                  <strong>Recomendaciones de IA:</strong>
+                  <ul>
+                    @for (rec of consulta.recomendacionesIa; track $index) {
+                      <li>{{ rec.recomendacion }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              <p><strong>Doctor:</strong> {{ consulta.doctor.datoGeneral?.nombres }}
+                 {{ consulta.doctor.datoGeneral?.apePa }}</p>
+              <p><strong>Especialidades:</strong>
+                @for (esp of consulta.doctor.especialidades; track $index) {
+                  <span>{{ esp.nomEspecialidad }}
+                    @if (!$last) {
+                    <span>, </span>
+                    }
+                </span>
+                }
+              </p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <ng-template #sinHistorial>
+      <div class="alert alert-info">
+        No se encontraron registros de historial médico.
+      </div>
+    </ng-template>
+  }
+</div>
+
+@if (mostrarModal && consultaSeleccionada) {
+<div class="custom-modal-backdrop">
+  <div class="custom-modal">
+    <h5>Editar Consulta Médica</h5>
+    <form class="modal-form">
+      <label>Síntomas:</label>
+      <textarea [(ngModel)]="consultaSeleccionada.sintomas" name="sintomas" rows="2" class="form-control"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label>Fecha Inicio:</label>
+          <input type="date" [(ngModel)]="consultaSeleccionada.fechaInicio" name="fechaInicio" class="form-control" />
+        </div>
+        <div class="col">
+          <label>Fecha Final:</label>
+          <input type="date" [(ngModel)]="consultaSeleccionada.fechaFinal" name="fechaFinal" class="form-control" />
+        </div>
+      </div>
+
+      <label>Resultados:</label>
+      <textarea [(ngModel)]="consultaSeleccionada.resultados" name="resultados" rows="2" class="form-control"></textarea>
+
+      <label>Tratamiento:</label>
+      <textarea [(ngModel)]="consultaSeleccionada.tratamiento.texto" name="tratamientoTexto" rows="2"
+        class="form-control"></textarea>
+
+      <label>Precio:</label>
+      <input type="number" [(ngModel)]="consultaSeleccionada.tratamiento.precio" name="precio"
+        class="form-control mb-3" step="0.01" />
+
+      <div class="buttons">
+        <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn-guardar" (click)="guardarCambios()">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+}

@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 px-2 px-md-5">
+  <div class="container-fluid">
+    <a class="navbar-brand text-primary fw-bold" routerLink='' routerLinkActive="router-link-active"  routerLinkActive="router-link-active" >
+      <i class="bi bi-hospital fs-4 me-2"></i> HOSPITAL SAN JOSÉ DE CHINCHA
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center gap-1">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/nosotros">Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/convenios">Convenios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contactos">Contacto</a>
+        </li>
+        @if (userAd === 'USER' || userAd === 'ADMIN') {
+        <li class="nav-item ms-lg-4"> 
+          <button class="btn btn-primary" routerLink="/historialPaciente" type="button">
+            <i class="bi bi-calendar-check me-2"></i> Historial de paciente
+          </button>
+        </li>
+        }
+        @if (userAd == 'ADMIN') {
+        <li class="nav-item">
+          <button class="btn btn-info" routerLink="/registrar" type="button" style="color: #fff;">
+            <i class="bi bi-person-plus"></i> Crear cuenta
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-danger" routerLink="/crearHistorial" type="button">
+            <i class="bi bi-newspaper"></i> Crear historial
+          </button>
+        </li>
+        }
+        <li class="nav-item">
+          <button class="btn btn-link nav-link">
+            <i class="bi bi-person-circle" (click)="verificarUser()" style="font-size: 1.8rem; color: black;"></i>
+              <p class="mb-1 fw-bold">{{ nombre$ | async }}</p>
+          </button>
+          @if (mostrarCerrarSesion) {
+            <div
+                class="position-absolute bg-white border rounded p-2 shadow-sm"
+                style="top: 4rem; right: 0; z-index: 1000;">
+              <p class="mb-2">¿Desea cerrar sesión?</p>
+              <button class="btn btn-sm btn-danger w-100" (click)="cerrarSesion()">Sí</button>
+            </div>
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
