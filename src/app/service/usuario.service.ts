@@ -9,7 +9,7 @@ import { Usuario } from '../model/usuario';
 })
 export class UsuarioService {
 
-  private url: String = 'https://sanjosewebapp-hkhhf8fra5f3f7c2.mexicocentral-01.azurewebsites.net/fechaConsulta/usuario';
+  private url: String = 'https://sanjosewebapp-hkhhf8fra5f3f7c2.mexicocentral-01.azurewebsites.net/usuario';
   private httpCliente: HttpClient = inject(HttpClient);
   
   public getUsuario(dni: String): Observable<Mensaje | Usuario> {
