@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class PacienteService {
 
-  private url: String = 'https://sanjosewebapp-hkhhf8fra5f3f7c2.mexicocentral-01.azurewebsites.net/paciente';
+  private url: String = 'http://localhost:8010/paciente';
   private httpCliente: HttpClient = inject(HttpClient);
   
   public savePaciente(DatoGeneral: DatoGeneral): Observable<any> {

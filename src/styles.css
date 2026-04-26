@@ -239,3 +239,23 @@
   background-color: #007bff;
   color: white;
 }
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex; /* <-- forzar a que se muestre */
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.7);
+  z-index: 9999;
+}
+
+.loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border-radius: .75rem;
+}

@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AsistenteIaService {
 
-  private url: String = 'https://sanjoseia-fsabhcbza7dje7fy.mexicocentral-01.azurewebsites.net/ia';
+  private url: String = 'http://127.0.0.1:5000/ia';
   private httpCliente: HttpClient = inject(HttpClient);
   
   public getAsistenciaIa(sintoma: string): Observable<{ respuesta: string }> {

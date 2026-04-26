@@ -9,7 +9,7 @@ import { FechaConsulta } from '../model/fecha-consulta';
 })
 export class FechaConsultaService {
 
-  private url: String = 'https://sanjosewebapp-hkhhf8fra5f3f7c2.mexicocentral-01.azurewebsites.net/fechaConsulta';
+  private url: String = 'http://localhost:8010/fechaConsulta';
   private httpCliente: HttpClient = inject(HttpClient);
   
   public saveConsultaFecha(FechaConsulta: FechaConsulta): Observable<Mensaje> {

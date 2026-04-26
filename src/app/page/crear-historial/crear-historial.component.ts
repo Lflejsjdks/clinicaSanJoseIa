@@ -31,6 +31,7 @@ export class CrearHistorialComponent implements OnInit {
   doctor: Doctor = new Doctor(0, null, null, null);
   tratamiento: TratamientoEntity = new TratamientoEntity(0, '', 0);
   recomendacioIa: RecomendacionDeIa[] = [];
+  cargando = false;
 
   historialChat: { sintoma: string; respuesta: string }[] = [];
   mostrarChat: boolean = false;
@@ -87,6 +88,37 @@ export class CrearHistorialComponent implements OnInit {
   }
 
   guardarHistorial(dniPaciente: string): void {
+    try {
+      this.cargando = true;
+
+      this.pacienteService.getIdPacienteByDni(dniPaciente).subscribe({
+        next: (pacienteId) => {
+          this.paciente.idPaciente = pacienteId;
+          this.ejecutarGuardado();
+        },
+        error: () => {
+          this.dniPendiente = dniPaciente;
+          this.util.guardarDatos({
+            dniPaciente: this.dniPaciente,
+            nuevoSintoma: this.nuevoSintoma,
+            sintomas: this.sintomas,
+            resultados: this.resultados,
+            fechaInicio: this.fechaInicio,
+            fechaFinal: this.fechaFinal,
+            tratamientoTexto: this.tratamientoTexto,
+            precio: this.precio,
+            historialChat: this.historialChat,
+            recomendacioIa: this.recomendacioIa
+          });
+          this.toastr.error('El paciente no existe. Redirigiendo a crear cuenta.');
+          this.router.navigate(['registrar']);
+        }
+      });
+    } catch(error) {
+      console.error(error);
+    } finally {
+      this.cargando = false;
+    }
     if (dniPaciente.length !== 8) {
       this.toastr.warning('El DNI debe tener 8 dígitos');
       return;
@@ -96,30 +128,6 @@ export class CrearHistorialComponent implements OnInit {
       this.toastr.error('Complete todos los campos obligatorios');
       return;
     }
-
-    this.pacienteService.getIdPacienteByDni(dniPaciente).subscribe({
-      next: (pacienteId) => {
-        this.paciente.idPaciente = pacienteId;
-        this.ejecutarGuardado();
-      },
-      error: () => {
-        this.dniPendiente = dniPaciente;
-        this.util.guardarDatos({
-          dniPaciente: this.dniPaciente,
-          nuevoSintoma: this.nuevoSintoma,
-          sintomas: this.sintomas,
-          resultados: this.resultados,
-          fechaInicio: this.fechaInicio,
-          fechaFinal: this.fechaFinal,
-          tratamientoTexto: this.tratamientoTexto,
-          precio: this.precio,
-          historialChat: this.historialChat,
-          recomendacioIa: this.recomendacioIa
-        });
-        this.toastr.error('El paciente no existe. Redirigiendo a crear cuenta.');
-        this.router.navigate(['registrar']);
-      }
-    });
   }
 
   onPacienteRegistrado(paciente: Paciente): void {
@@ -134,33 +142,41 @@ export class CrearHistorialComponent implements OnInit {
   }
 
   private ejecutarGuardado(): void {
-    this.tratamiento.texto = this.tratamientoTexto;
-    this.tratamiento.precio = this.precio;
-    this.doctor.idDoctor = this.util.getUser()?.idUsuario ?? 0;
+    try {
+      this.cargando = true;
 
-    const fechaConsulta: FechaConsulta = {
-      idFechaConsulta: 0,
-      sintomas: this.sintomas,
-      resultados: this.resultados,
-      fechaInicio: this.fechaInicio,
-      fechaFinal: this.fechaFinal,
-      paciente: this.paciente,
-      doctor: this.doctor,
-      tratamiento: this.tratamiento,
-      recomendacionesIa: this.recomendacioIa
-    };
+      this.tratamiento.texto = this.tratamientoTexto;
+      this.tratamiento.precio = this.precio;
+      this.doctor.idDoctor = this.util.getUser()?.idUsuario ?? 0;
 
-    this.fechaConsultaService.saveConsultaFecha(fechaConsulta).subscribe({
-      next: () => {
-        this.toastr.success('Historial guardado correctamente');
-        this.util.limpiarDatos();
-        this.resetFormulario();
-      },
-      error: (err) => {
-        this.toastr.error('Error al guardar historial');
-        console.log(err);
-      }
-    });
+      const fechaConsulta: FechaConsulta = {
+        idFechaConsulta: 0,
+        sintomas: this.sintomas,
+        resultados: this.resultados,
+        fechaInicio: this.fechaInicio,
+        fechaFinal: this.fechaFinal,
+        paciente: this.paciente,
+        doctor: this.doctor,
+        tratamiento: this.tratamiento,
+        recomendacionesIa: this.recomendacioIa
+      };
+
+      this.fechaConsultaService.saveConsultaFecha(fechaConsulta).subscribe({
+        next: () => {
+          this.toastr.success('Historial guardado correctamente');
+          this.util.limpiarDatos();
+          this.resetFormulario();
+        },
+        error: (err) => {
+          this.toastr.error('Error al guardar historial');
+          console.log(err);
+        }
+      });
+    } catch(error) {
+      console.error(error);
+    } finally {
+      this.cargando = false;
+    }
   }
 
   private resetFormulario(): void {
